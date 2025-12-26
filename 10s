@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تحدي 10 ثواني</title>
+
+<style>
+body {
+    font-family: Tahoma, Arial;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #1c1c1c;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+.top-buttons a {
+    display: inline-block;
+    background: #222;
+    color: #0ff;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: 1px solid #0ff;
+}
+
+.timer {
+    font-size: 50px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+.buttons button {
+    width: 45%;
+    padding: 12px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.start {
+    background: #28a745;
+    color: #fff;
+}
+
+.stop {
+    background: #dc3545;
+    color: #fff;
+}
+
+.panels {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.panel {
+    background: #222;
+    padding: 10px;
+    border-radius: 5px;
+    width: 45%;
+}
+
+.prizes {
+    margin-top: 15px;
+    background: #222;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.result {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-buttons">
+        <a href="https://instagram.com/m9vom" target="_blank">Instagram m9vom</a>
+        <a href="https://t.me/wajdihack4" target="_blank">Telegram wajdihack4</a>
+    </div>
+
+    <h2>🎯 تحدي 10 ثواني</h2>
+
+    <input type="text" id="username" placeholder="اكتب يوزر الانستغرام">
+
+    <div class="timer" id="timer">00.00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="startTimer()">ابدأ</button>
+        <button class="stop" onclick="stopTimer()">إيقاف</button>
+    </div>
+
+    <div class="panels">
+        <div class="panel">🏆 الفائزين<br><span id="winners">0</span></div>
+        <div class="panel">❌ الخاسرين<br><span id="losers">0</span></div>
+    </div>
+
+    <div class="prizes">
+        🎁 الجوائز:<br>
+        • رصيد<br>
+        • اشتراك<br>
+        • جائزة خاصة
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">
+        إذا أردت عمل إعلان أو موقع مشابه تواصل معي 👈<br>
+        <b>07726262474 واتساب</b>
+    </div>
+
+</div>
+
+<script>
+let startTime;
+let timerInterval;
+let running = false;
+let winners = 0;
+let losers = 0;
+
+function startTimer() {
+    const user = document.getElementById("username").value.trim();
+    if (user === "") {
+        alert("يرجى إدخال يوزر الانستغرام");
+        return;
+    }
+
+    if (running) return;
+
+    startTime = Date.now();
+    running = true;
+    document.getElementById("result").innerHTML = "";
+
+    timerInterval = setInterval(() => {
+        let elapsed = (Date.now() - startTime) / 1000;
+        document.getElementById("timer").innerHTML = elapsed.toFixed(2);
+    }, 10);
+}
+
+function stopTimer() {
+    if (!running) return;
+
+    clearInterval(timerInterval);
+    running = false;
+
+    let finalTime = parseFloat(document.getElementById("timer").innerHTML);
+
+    if (finalTime >= 9.99 && finalTime <= 10.01) {
+        winners++;
+        document.getElementById("winners").innerHTML = winners;
+        let code = "M9VOM-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        document.getElementById("result").innerHTML =
+            "🎉 مبروك! فزت<br>كودك: <b>" + code + "</b>";
+    } else {
+        losers++;
+        document.getElementById("losers").innerHTML = losers;
+        document.getElementById("result").innerHTML =
+            "❌ للأسف خسرت، حاول غداً";
+    }
+}
+</script>
+
+</body>
+</html>
