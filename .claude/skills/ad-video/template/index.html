@@ -1,0 +1,71 @@
+<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css">
+<!-- Data-driven 9:16 ad renderer. Reads window.AD from ad.config.js and window.CNT from seg/counts.js.
+     window.render(t) draws the frame at time t (seconds); shoot.js screenshots it. Deterministic: no timers. -->
+<script src="ad.config.js"></script><script src="seg/counts.js"></script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:'Cairo',sans-serif}
+#bg{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(40px) brightness(.45)}
+#fg{position:absolute;left:0;top:0;transform-origin:0 0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.hl{position:absolute;left:30px;right:30px;border:8px solid #ffd400;border-radius:28px;box-shadow:0 0 30px rgba(255,212,0,.6);opacity:0}
+.cap{position:absolute;left:0;right:0;top:230px;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
+.cap.low{top:1040px}
+.cap span{background:#fff;color:#111;font-weight:900;font-size:66px;line-height:1.25;padding:4px 26px 10px;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.cap span.y{background:#ffd400}
+.cap span.r{background:#ff3b3b;color:#fff}
+.card{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-bottom:420px}
+.card .per{font-weight:900;font-size:84px;color:#fff}
+.card .old{font-weight:900;font-size:110px;color:#fff;position:relative}
+.card .old i{position:absolute;left:-10px;right:-10px;top:56%;height:10px;background:#ff3b3b;border-radius:6px;transform-origin:right center;transform:scaleX(0)}
+.card .new{font-weight:900;font-size:190px;color:#111;background:#ffd400;border-radius:30px;padding:0 44px 18px;line-height:1.3}
+.card .btn{font-weight:900;font-size:96px;color:#111;background:#fff;border-radius:999px;padding:6px 70px 22px}
+.card .sub{font-weight:900;font-size:64px;color:#fff;text-align:center;line-height:1.45}
+.card img{width:220px;height:220px;border-radius:48px;background:#fff;padding:26px;box-sizing:border-box}
+</style></head><body><div id="stage"><img id="bg"><img id="fg"><div id="flash"></div><div id="ov"></div></div>
+<script>
+const A=window.AD, C=window.CNT||{};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id), ov=$('ov');
+const lerpCam=(a,b,e)=>a.map((v,i)=>v+(b[i]-v)*e);
+// ---- build overlay DOM once ----
+(A.captions||[]).forEach((c,i)=>{const d=document.createElement('div');d.className='cap'+(c.pos==='low'?' low':'');d.id='cap'+i;
+  c.lines.forEach(l=>{const s=document.createElement('span');if(l.style&&l.style!=='w')s.className=l.style;s.textContent=l.text;d.appendChild(s)});ov.appendChild(d)});
+(A.highlights||[]).forEach((h,i)=>h.boxes.forEach((b,j)=>{const d=document.createElement('div');d.className='hl';d.id=`hl${i}_${j}`;d.style.top=b.top+'px';d.style.height=b.height+'px';ov.appendChild(d)}));
+(A.cards||[]).forEach((c,i)=>{const d=document.createElement('div');d.className='card';d.id='card'+i;
+  c.items.forEach(it=>{let e;if(it.img){e=document.createElement('img');e.src=it.img}else{e=document.createElement('div');e.className=it.cls||'per';e.innerHTML=it.text;if(it.cls==='old'){e.appendChild(document.createElement('i'))}}d.appendChild(e)});ov.appendChild(d)});
+function segAt(t){return A.segments.find(s=>t>=s.start&&t<s.start+s.dur)}
+window.render=async function(t){
+  let s=segAt(t), n, name, cam, filt='none';
+  const E=A.end;
+  if(!s||(E&&t>=E.start)){ // end background: frozen frame of a segment, blurred
+    const src=A.segments.find(x=>x.name===(E?E.seg:A.segments[0].name));
+    name=src.name; n=C[name]; cam=A.cams[E?E.cam:src.cam].slice(); if(E&&E.scale)cam[0]*=E.scale; filt='blur(18px) brightness(.35)';
+  } else {
+    name=s.name; n=Math.min(C[name]||1,Math.floor((t-s.start)*A.fps+1e-6)+1);
+    const lt=t-s.start, i=A.segments.indexOf(s), prev=A.segments[i-1];
+    cam=A.cams[s.cam].slice();
+    if(prev&&prev.cam!==s.cam&&!s.hardCut&&lt<0.35) cam=lerpCam(A.cams[prev.cam],cam,ease(lt/0.35));
+    if(s.zoomTo&&lt>s.zoomTo.at) cam=lerpCam(cam,A.cams[s.zoomTo.cam],ease((lt-s.zoomTo.at)/(s.zoomTo.dur||0.5)));
+    if(s.punch) cam[0]*=1+s.punch*ease(lt/s.dur);
+  }
+  const fg=$('fg'),bg=$('bg'),src=`seg/${name}/${String(n).padStart(4,'0')}.jpg`;
+  if(fg.getAttribute('src')!==src){fg.src=src;bg.src=src;await Promise.all([fg.decode(),bg.decode()]).catch(()=>{});}
+  const [k,cx,cy]=cam; fg.style.transform=`translate(${540-cx*k}px,${960-cy*k}px) scale(${k})`; fg.style.filter=filt;
+  // flashes
+  let fl=0;(A.flashes||[]).forEach(f=>{if(t>=f&&t<f+0.16)fl=Math.max(fl,(1-(t-f)/0.16)*0.8)});$('flash').style.opacity=fl;
+  // captions (frame-0 caption is fully visible at t=0: no pop-in)
+  (A.captions||[]).forEach((c,i)=>{const e=$('cap'+i),on=t>=c.start&&t<c.end;e.style.opacity=on?1:0;
+    e.style.transform=`scale(${c.start===0?1:0.6+0.4*back((t-c.start)/0.25)})`});
+  // highlight boxes
+  (A.highlights||[]).forEach((h,i)=>h.boxes.forEach((b,j)=>{const e=$(`hl${i}_${j}`),ht=t-h.start-0.15-j*0.2;
+    e.style.opacity=(t>=h.start&&t<h.end)?clamp(ht/0.1):0;e.style.transform=`scale(${1.15-0.15*clamp(back(ht/0.3),0,1.3)})`}));
+  // cards (price / cta): each item pops at its own time; optional strike + pulse
+  (A.cards||[]).forEach((c,i)=>{const e=$('card'+i),ct=t-c.start;e.style.opacity=(t>=c.start&&t<(c.end??1e9))?1:0;
+    c.items.forEach((it,j)=>{const el=e.children[j],p=back((ct-it.at)/0.3);
+      const pulse=it.pulse&&ct>it.at+0.3?1+0.04*Math.sin((ct-it.at-0.3)*9):1;
+      el.style.transform=`scale(${clamp(p,0,2)*pulse})`;el.style.opacity=ct>=it.at?1:0;
+      if(it.cls==='old'&&it.strikeAt!=null)el.querySelector('i').style.transform=`scaleX(${ease((ct-it.strikeAt)/0.2)})`;});});
+};
+</script></body></html>
