@@ -21,7 +21,7 @@ Read these before proposing anything:
 - `reference/conversion.md`: Click-to-Message setup, Iraq trust cues, objections.
 - `reference/policy.md`: what gets ads rejected. **Check this first.**
 - `reference/competitors-iraq.md`: what Iraqi resellers run, and the gaps nobody covers.
-- `reference/viral-patterns.md` (if present): hooks seen in real high-view videos.
+- `reference/viral-patterns.md`: frame-level analysis of 19 high-view TikToks, production rules, ready hook bank.
 
 **Rules every concept must pass.** Check them in the contact sheet before sending.
 
