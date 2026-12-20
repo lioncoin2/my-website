@@ -49,7 +49,7 @@ Append one entry to `library/patterns.md` per analyzed video, in the format at t
 ## 3. Produce a new ad
 
 1. **Brief.** Product/service, audience, the one action wanted, the true claims, brand name/handle/contact. If `brands/<brand>.ts` exists, start from it; if not, create it from `brands/_example.ts` with the user's confirmed details, so the next video starts there. Confirm anything unclear.
-2. **Script.** Write in the audience's dialect. Pick a hook and structure from the library. Size it to the length: roughly 65-95 Arabic words for 40 s (rough guide; time a draft). Every line should earn a distinct visual.
+2. **Script.** Write in the audience's dialect. Pick a hook and structure from the library. Size it to the length: the one voiceover measured so far (Iraqi ElevenLabs voice) ran ~2 words/s (78 words in 39 s), so aim for ~55-65 words for 30 s and ~75-85 for 40 s; time the recorded voice and adjust. Every line should earn a distinct visual.
 3. **Assets.** Prompts for props (generate on a plain light background so they cut out cleanly), the user's real screenshots (blurred), and anything else. Check outputs and pick the closest to the reference.
 4. **Voiceover.** If the user makes it in ElevenLabs, give the script plus settings and read `references/voiceover.md` (voice choice drives dialect; pauses with "..."; spell handles and numbers out).
 5. **Build** with Remotion from `assets/remotion-template/` (a complete worked example: scene components, transitions, text and box animations, watermark, timeline). Follow `references/production-rules.md` — every rule there comes from a defect actually shipped and fixed.

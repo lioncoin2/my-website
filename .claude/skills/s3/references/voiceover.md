@@ -8,3 +8,6 @@
 - **Length:** ~65-95 Arabic words for 40 s (rough; time a draft).
 - **Order:** voice first, then cut the video to it.
 Sources: elevenlabs.io/docs/overview/models, /best-practices/prompting/eleven-v4, /overview/capabilities/text-to-speech/best-practices
+
+## Measured speech rate
+- 2026-12-20: Iraqi ElevenLabs voice (eleven_v4), recovery ad: 78 words in 39.2 s ≈ 2.0 words/s, including pauses. Add each new measurement here; use the average to size scripts.
