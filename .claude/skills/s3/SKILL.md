@@ -1,6 +1,6 @@
 ---
 name: s3
-description: Analyze reference ad videos (reels, TikToks, motion-graphics ads), work out exactly how they were built and why they sell, keep a growing library of winning patterns, and produce new sales-focused ad videos from those patterns (Remotion motion graphics, generated props, real screenshots, synced voiceover). Use this whenever the user sends or links a video and asks to analyze it, break it down, "how was this made", "make one like it", copy a style, judge whether its claims are true, or wants a new ad / reel / motion-graphics video for a product or service — even if they don't say "skill" or "analysis". Also use it when they want to study competitors' ads, make hook variants or an A/B test of a video ad, or share / ask to pull Meta ad results to learn which patterns sell.
+description: Analyze reference ad videos (reels, TikToks, motion-graphics ads), work out exactly how they were built and why they sell, keep a growing library of winning patterns, and produce new sales-focused ad videos from those patterns (Remotion motion graphics, generated props, real screenshots, synced voiceover). Use this whenever the user sends or links a video and asks to analyze it, break it down, "how was this made", "make one like it", copy a style, judge whether its claims are true, or wants a new ad / reel / motion-graphics video for a product or service — even if they don't say "skill" or "analysis". Also use it when they want to study competitors' ads, make hook variants, score or compare hooks ("is this hook strong?"), or an A/B test of a video ad, or share / ask to pull Meta ad results to learn which patterns sell.
 ---
 
 # Ad Video Lab
@@ -38,6 +38,7 @@ Write the report with `references/analysis-template.md`. The parts that matter m
 5. **Why it sells** (or doesn't) — what each scene does for the viewer.
 6. **Claims check** — if the video teaches or promises something, verify it against sources (`references/claims-check.md`) and grade each claim: correct / simplified / wrong / unverifiable.
 7. **What to steal** — 3-5 concrete, reusable moves.
+8. **Hook score** — run the hook meter (`references/hook-meter.md`) and give the score with its breakdown.
 
 For competitors, start from the Ad Library instead of a file the user sent: see `references/competitor-research.md` (the Meta connector may return few commercial ads outside the EU; the user can screen-record from the Ad Library instead).
 
@@ -53,7 +54,7 @@ Append one entry to `library/patterns.md` per analyzed video, in the format at t
 4. **Voiceover.** If the user makes it in ElevenLabs, give the script plus settings and read `references/voiceover.md` (voice choice drives dialect; pauses with "..."; spell handles and numbers out).
 5. **Build** with Remotion from `assets/remotion-template/` (a complete worked example: scene components, transitions, text and box animations, watermark, timeline). Follow `references/production-rules.md` — every rule there comes from a defect actually shipped and fixed.
 6. **Sync to the voice.** Transcribe the final voiceover (`--json public/captions.json` for word captions), cut scenes at silence ends, and set each on-screen line's entrance to the frame its word is spoken. Add `src/Captions.tsx` when the concept suits captions.
-7. **Variants.** Unless the user wants one file, render 3 hook variants with an identical body (`references/variants-testing.md`), and suggest one genuinely different concept for later.
+7. **Variants.** Unless the user wants one file, render 3 hook variants with an identical body (`references/variants-testing.md`), and suggest one genuinely different concept for later. Score every hook with the hook meter (`references/hook-meter.md`) — on the script and storyboard before building, and on the render after — and rework any hook under 60 before it goes out.
 8. **QA before sending.** Run `scripts/blink_check.py` (must report zero `blink` lines) and `scripts/safe_zone_check.py` (look at its sheet; paid ads use the stricter Meta zones), view a contact sheet of every scene at full resolution, and verify that visuals never contradict the words (e.g. "we recovered it" over an "account disabled" screen).
 9. **Deliver** the MP4s with a short list of what changed, what is still missing, and anything unverified.
 
@@ -63,7 +64,7 @@ Several ads in one ad set is not a test. Propose a Meta A/B test (one variant pe
 
 ## 5. Learn from results
 
-When ads have run, pull their numbers (Meta connector, read-only) with `references/meta-results.md`: hook rate, hold rate, frequency, cost per purchase. Add rows to `library/results.md`, update each pattern's "Evidence it sells", and flag fatigued ads with a proposed new concept. Judge on sales, not messages or views.
+When ads have run, compare each ad's real hook rate with the hook score it got before launch (calibration, `references/hook-meter.md`). Pull their numbers (Meta connector, read-only) with `references/meta-results.md`: hook rate, hold rate, frequency, cost per purchase. Add rows to `library/results.md`, update each pattern's "Evidence it sells", and flag fatigued ads with a proposed new concept. Judge on sales, not messages or views.
 
 ## Reference files
 
@@ -76,6 +77,7 @@ When ads have run, pull their numbers (Meta connector, read-only) with `referenc
 - `references/variants-testing.md` — hook variants, creative diversity, fair A/B tests.
 - `brands/` — one brand kit per brand (`_example.ts` is the format).
 - `scripts/safe_zone_check.py` — overlays Meta/TikTok UI zones on frames of a render.
+- `references/hook-meter.md` + `scripts/hook_meter.py` — hook strength score (0-100) before launch, calibrated against real hook rate after.
 - Remotion's official skills (`remotion-best-practices` and friends), if installed in this repo, are the reference for Remotion APIs; this skill's rules win where they conflict for this workflow (e.g. `--concurrency=1`).
 - `library/patterns.md`, `library/results.md` — the growing library.
 - `assets/remotion-template/` — the worked example project (copy, then edit `brand.ts` and the scenes).
