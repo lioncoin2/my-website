@@ -1,5 +1,5 @@
 ---
-name: ad-video-lab
+name: s3
 description: Analyze reference ad videos (reels, TikToks, motion-graphics ads), work out exactly how they were built and why they sell, keep a growing library of winning patterns, and produce new sales-focused ad videos from those patterns (Remotion motion graphics, generated props, real screenshots, synced voiceover). Use this whenever the user sends or links a video and asks to analyze it, break it down, "how was this made", "make one like it", copy a style, judge whether its claims are true, or wants a new ad / reel / motion-graphics video for a product or service — even if they don't say "skill" or "analysis". Also use it when they share ad results to learn which patterns sell.
 ---
 
