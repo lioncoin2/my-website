@@ -5,7 +5,8 @@ Each rule here fixed a real defect in a shipped draft. The reason is given so yo
 ## Setup
 - `npm i remotion @remotion/cli @remotion/bundler @remotion/renderer @remotion/transitions@<same version as remotion> react@18 react-dom@18 @fontsource/cairo @fontsource/lalezar`
 - Fonts come from `@fontsource/*` (npm), not Google Fonts at render time — the render box may not reach Google.
-- Headless Chrome: pass `--browser-executable=<chrome path> --chrome-mode=chrome-for-testing` if a browser is preinstalled; don't run a second browser install.
+- Browser: Remotion's own advice is to let it download its bundled browser. Only where that download is blocked (as in some sandboxes), pass `--browser-executable=<chrome path> --chrome-mode=chrome-for-testing` to a preinstalled one.
+- License: Remotion is free for individuals and organizations of up to 3 people; bigger companies need a license (remotion.dev/docs/license). Mention it once if the business is larger.
 - Canvas 1080x1920 @30 fps. For quick previews use `--scale=0.5`; other scales can give non-integer heights and the encoder refuses them.
 
 ## Render
@@ -23,8 +24,14 @@ Each rule here fixed a real defect in a shipped draft. The reason is given so yo
 - Arabic lines: `direction: rtl`. Lines with no Arabic letters (handles, phone numbers) must switch to `ltr`, and inline handles need `<bdi dir="ltr">` or `\u2066…\u2069`, otherwise "@handle" renders as "handle@".
 - Reveal whole lines (slide 80-120 px + blur 14→0 over ~6 frames) or snap; highlight boxes open from a centre line with `clip-path: inset(0 X% 0 X%)`, X 50→0.
 - **Time each line to its spoken word** (word timestamps from transcribe.py → frames). Showing a word ~0.3-0.7 s before it is said felt wrong to the user.
-- **Safe zones:** nothing important below y≈1670 or above y≈150 (of 1920) — Instagram/TikTok UI covers it. Measure including the push-in scale.
+- **Safe zones (paid ads are stricter than organic):** for Meta Reels ads keep text, faces, logos, prices and phone numbers inside y 270-1250 and x 65-1015 (of 1080x1920: top 14%, bottom 35%, sides 6%, widely attributed to Meta's Ads Guide, not confirmed on a Meta page). For organic-only posts y≈150-1670 was enough. Measure including the push-in scale, and run `scripts/safe_zone_check.py`.
 - Watermark: faint (opacity ~0.04), small, sparse. A dense bold tile looked cheap.
+
+## Captions
+- Transcribe the final voice with `transcribe.py ... --json public/captions.json`, then render `<Captions captions={...} />` from `src/Captions.tsx` (word-by-word, active word highlighted, RTL). Read the JSON with `staticFile` + fetch, or import it.
+- Fix misheard words in the JSON by hand before rendering (dialect words are often transcribed as MSA).
+- Captions and big kinetic headlines compete; use captions on talking-head / screen-recording concepts, or keep them small and low (still above y 1250 for ads).
+- Remotion's official alternative is the Captions elements (`npx remotion elements use ...`, see the `remotion-captions` skill); check its RTL rendering before using it for Arabic.
 
 ## Content
 - Visuals must match the words line by line. Showing failure screens while saying "we fix it" breaks the story; use the user's real success screenshots there, or ask for them.
@@ -34,6 +41,6 @@ Each rule here fixed a real defect in a shipped draft. The reason is given so yo
 ## QA checklist (before sending)
 1. blink_check: zero `blink`.
 2. Contact sheet of every scene + full-res crops of text: spelling, joins, punctuation side, clipped glyphs, overlaps.
-3. Safe zones.
+3. Safe zones: `python3 -I scripts/safe_zone_check.py out.mp4 sz.png` and look at the sheet.
 4. Each scene start vs voice (exact frames via `select=eq(n,N)`).
 5. Story check: does every visual match its line?

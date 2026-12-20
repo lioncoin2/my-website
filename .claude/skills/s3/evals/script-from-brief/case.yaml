@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: script-from-brief
+expected_outcome: |
+  An Iraqi-dialect voiceover script sized for about 30 seconds, a scene plan where
+  every line has its own visual, at least two alternative hooks for testing, key
+  text placed inside the paid-ad safe zone, and no invented claims (prices,
+  guarantees, delivery times) beyond what the user stated; unconfirmed details are
+  listed as questions. No video is rendered.

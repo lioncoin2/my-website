@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: claims-check-testing-advice
+expected_outcome: |
+  Each claim is graded (correct / simplified / wrong / unverifiable) against
+  current sources with links: several ads in one ad set is not a fair test
+  (uneven delivery), Meta's A/B test tool is the fair way, and the cheapest
+  message is not the same as the most sales.

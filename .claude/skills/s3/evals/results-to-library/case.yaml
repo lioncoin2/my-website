@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: results-to-library
+expected_outcome: |
+  Hook rate (3s plays / impressions) and hold rate (thruplays / 3s plays) are
+  computed with the formula stated; the winner is picked on cost per purchase
+  (H3, about $5.7), not on cost per message (H2 is cheapest per message);
+  rows are added in the results.md table format; sample sizes are called small.
+context:
+  scaffold_script: place-files.sh
