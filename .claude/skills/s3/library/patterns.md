@@ -55,3 +55,22 @@ One entry per analyzed video. Newest at the bottom. Format:
 - Claims verdict: test-one-variable order is sound; running 5 ads in one ad set for a week and picking the lowest cost per result is not a fair test (Meta delivers unevenly; use Meta's A/B or creative testing tool; judge on purchases, not messages; enough results per variant).
 - Steal: concrete offer menu (discount / gift / bundle / build-your-own / %); two-stage test idea.
 - Evidence it sells: n/a (educational).
+
+## Competitor sweep: CapCut Pro subscription sellers (9 videos, IG + FB Ad Library) — 2026-12-21
+Source: Apify scrape of Instagram hashtags + Facebook Ad Library. View counts as scraped; views are not sales and may be paid.
+- Best by views: Iraqi talking-head seller, 38 s, 678k views (likely boosted).
+  - Structure: hook "Dear viewer, this is a CapCut subscription" 0-2 → pain: unreliable sellers sell a *shared* account that stops the next day 2-8 → solution: on your personal email, Pro not Standard 8-21 → guarantee for the whole period 21-23 → durations (1 / 6 / 12 months) as stacked chips 23-25 → CTA "write in the comments, we send details in DM" 25-35 → logo + slogan "source of trust and guarantee".
+  - [hook:named-fear] the exact fear (shared account dies next day) inside 7 s.
+  - [proof:chat-faq] 3D-tilted chat mockups answering FAQs (where is it activated, is there a guarantee, how long).
+  - [visual:contrast-word] good word highlighted in brand colour, bad option ("Standard") in red.
+  - [cta:comment-then-dm] comment keyword → DM; drives comment engagement.
+- Same seller, motion-graphics version (glossy purple 3D props: padlock, price tags, coins, wallet, statues), 64 s, 3.2k views.
+  - [hook:generic-opener] "We all know CapCut" — pain only at 10 s. Likely why it lagged (not proven; hooks differ).
+  - [visual:prop-per-claim] padlock = paid features, tags = prices, wallet = expensive.
+- Iraqi neon-blue motion (cloud + devices), 10 s, 5,000 IQD in gold with fireworks, "instant and safe activation", CTA button. 16 views (new account).
+  - Claim "opens on more than one device" — unverified, may break CapCut terms; do not copy.
+- Static posters (Oman 1.9 OMR, Morocco, Host store 10k IQD): dense, no voice, motion only shimmer; all low views. [anti-pattern:static-poster]
+- Market price seen in Iraq: 5,000 IQD/month (one seller); others hide price for DM.
+- Steal: named-fear hook in first 3 s; shared-vs-private contrast; chat FAQ proof; offer chips; comment-keyword CTA.
+- Avoid: "100% official", "multi-device" claims; CapCut logo/screens.
+- Evidence it sells: none (views only).
